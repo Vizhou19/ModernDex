@@ -1,7 +1,8 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 
 async function fetchPokemon(nameId) {
-  const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${nameId}`, {
+  const pokemonUrl = `https://pokeapi.co/api/v2/pokemon/${nameId}`;
+  const res = await fetch(pokemonUrl, {
     headers: {
       "Cache-Control": "max-age=2592000", // * Tells the browser to keep it for a day.
     },
@@ -14,7 +15,7 @@ function usePokemon(nameId) {
   const { data, isLoading, error } = useQuery({
     queryKey: ["pokemon", nameId],
     queryFn: () => fetchPokemon(nameId),
-    enabled: !!nameId && nameId.trim() !== "",
+    enabled: Boolean(nameId) && String(nameId).trim() !== "",
   });
 
   return { data, isLoading, error };

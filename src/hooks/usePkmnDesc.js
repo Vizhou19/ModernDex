@@ -1,24 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 
 const fetchPkmnSpecies = async (nameId) => {
-  const hyphenatedNames = [
-    "mr-mime",
-    "ho-oh",
-    "porygon-z",
-    "mime-jr",
-    "mr-mime",
-    "jangmo-o",
-    "hakamo-o",
-    "kommo-o",
-  ];
 
-  const baseSpeciesName = hyphenatedNames.includes(nameId)
-    ? nameId
-    : nameId.split("-")[0];
-
-  const res = await fetch(
-    `https://pokeapi.co/api/v2/pokemon-species/${baseSpeciesName}`,
-  );
+  const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${nameId}`);
   if (!res.ok) throw new Error("Species not found");
   return res.json();
 };
@@ -27,11 +11,11 @@ function usePkmnDesc(nameId) {
   const {
     data: speciesData,
     isLoading,
-    error,
+    isError,
   } = useQuery({
     queryKey: ["species", nameId],
     queryFn: () => fetchPkmnSpecies(nameId),
-    enabled: !!nameId && nameId.trim() !== "",
+    enabled: !!nameId,
     staleTime: Infinity,
   });
 
@@ -109,7 +93,7 @@ function usePkmnDesc(nameId) {
     }) ?? [];
   const genderRate = speciesData?.gender_rate;
 
-  return { speciesData, desc, varieties, genderRate, isLoading, error };
+  return { speciesData, desc, varieties, genderRate, isLoading, isError };
 }
 
 export default usePkmnDesc;

@@ -5,8 +5,9 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: #070835;
 
+  --background-grid-color: rgba(5, 61, 134, 0.815);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -28,6 +29,28 @@ body {
     var(--type-color-2) 100%
   );
   transition: background 0.8s ease;
+
+  background-image:
+  /* Vertical Lines */
+    linear-gradient(
+      to right,
+      var(--background-grid-color) 0,
+      var(--background-grid-color) 5px,
+      transparent 1px,
+      transparent 100%
+    ),
+    /* Horizontal Lines */
+    linear-gradient(
+      to bottom,
+      var(--background-grid-color) 0,
+      var(--background-grid-color) 5px,
+      transparent 1px,
+      transparent 100%
+    )
+  ;
+
+  background-size: 100px 100px;
+  background-position: 75px 0, 0 75px;
 }
 
 body::after {
@@ -58,7 +81,7 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: #757575;
   cursor: pointer;
   transition: border-color 0.25s;
 }

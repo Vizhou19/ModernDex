@@ -1,16 +1,42 @@
 .side-buttons {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: 10px;
+  width: 100%;
+  gap: 8px;
+}
+
+.side-buttons-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.side-rail {
+  flex: 0 0 48px;
+  width: 48px;
 }
 
 .side-button {
   font-family: "Outfit Variable", sans-serif;
+  position: fixed;
+  top: 50%;
+  z-index: 20;
   flex-shrink: 0;
   min-width: 40px;
   min-height: 40px;
-  border-radius: 30%;
+  border-radius: 45%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: #757575;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.45);
+}
+
+.sb-left {
+  left: max(12px, calc((100vw - min(100vw, 1280px)) / 2 + 12px));
+}
+
+.sb-right {
+  right: max(12px, calc((100vw - min(100vw, 1280px)) / 2 + 12px));
 }
 
 .side-button:disabled {
@@ -18,20 +44,8 @@
   cursor: not-allowed;
 }
 
-.sb-left {
-  position: fixed;
-  left: 10%;
-  top: 50%;
-  transform: rotate(0deg);
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-.sb-right {
-  position: fixed;
-  right: 10%;
-  top: 50%;
-  transform: rotate(0deg);
-  transform-origin: center;
-  transform-box: fill-box;
+.sb-left svg,
+.sb-right svg {
+  width: 100%;
+  height: 100%;
 }

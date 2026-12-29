@@ -1,0 +1,13 @@
+.footer {
+    background: rgba(0, 0, 0, 0.973);
+    padding: 1rem 2rem;
+    z-index: 1;
+    gap: 10px;
+}
+
+.footer svg {
+    color: white;
+    height: 50px;
+    width: 50px;
+    fill: white;
+}

@@ -1,6 +1,6 @@
 <div align="center">
 
-# ModernDex V1.3
+# ModernDex V1.2
 
 Welcome to the ModernDex GitHub Repo.
 A modern Pokédex built with React and powered by PokeAPI.

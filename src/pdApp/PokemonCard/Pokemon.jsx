@@ -1,6 +1,7 @@
 import { useRef } from "react";
 // * Files
 import "./Pokemon.css";
+import { formatPokemonName } from "../../utils/helpers/formatPokemon";
 // * AnimeJS
 import { animate } from "animejs";
 
@@ -58,7 +59,7 @@ function Pokemon({ data }) {
   return (
     <div className="pokemon-section">
       <div className="pokemon-left pokemon-top">
-        <h2 id="pokemon-name">{data.name}</h2>
+        <h2 id="pokemon-name">{formatPokemonName(data?.name)}</h2>
         <p id="pokemon-id">#{data.id}</p>
         {data.sprites ? sprites : <p>Enter a Pokemon</p>}
       </div>

@@ -3,6 +3,7 @@
   bottom: 10px;
   display: flex;
   justify-content: center;
+  flex-direction: column;
   gap: 3px;
 }
 
@@ -14,4 +15,22 @@
 
 #search-button {
   border-radius: 20px;
+}
+
+.error-message {
+  color: red;
+  font-size: 17px;
+  margin-top: 5px;
+  text-align: center;
+  background-color: #fa49493f;
+  padding: 5px 10px;
+  border-radius: 10px;
+  width: fit-content;
+  align-self: center;
+}
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
 }
