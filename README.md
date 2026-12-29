@@ -114,9 +114,10 @@ If the data doesn't load, then multiple Skeleton components will temporary be ad
 
 - [PokéAPI](https://pokeapi.co/)
 
-## ⚠️ Disclaimer
+## ⚠️ Disclaimer / License
 
-- Pokémon and all related names are trademarks of Nintendo / Game Freak.
-- ModernDex has no asscoiation with Nintendo / Game Freak.
+ModernDex is a fan-made project and is not affiliated with, endorsed by, nor connected to Nintendo, Game Freak, nor the Pokémon Company.
+All related names, images, and audio are © Nintendo/Game Freak and are not covered by the MIT License.
+All data are provided by [PokéAPI](https://pokeapi.co/).
 
 [Back to top](#moderndex-v10)
